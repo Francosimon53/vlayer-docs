@@ -108,27 +108,20 @@ Focus on specific compliance categories:
 
 ```bash
 # Only check encryption
-vlayer scan . --category encryption
+vlayer scan . --categories encryption
 
-# Check multiple categories
-vlayer scan . --category phi,encryption,audit
+# Check multiple categories (space-separated)
+vlayer scan . --categories phi-exposure encryption audit-logging
 ```
 
-Available categories (12 total):
-- `phi` - PHI exposure detection (28 rules)
-- `encryption` - Encryption standards (18 rules)
-- `audit` - Audit logging (15 rules)
-- `access` - Access control (24 rules)
-- `retention` - Data retention (12 rules)
-- `network` - Network segmentation (14 rules)
-- `mfa` - Multi-factor authentication (8 rules)
-- `incident` - Incident response (10 rules)
-- `vulnerability` - Vulnerability management (11 rules)
-- `asset` - Asset inventory (9 rules)
-- `session` - Session management (8 rules)
-- `third-party` - Third-party risk (6 rules)
+Available categories (5 total):
+- `phi-exposure` - PHI exposure detection
+- `encryption` - Encryption standards
+- `audit-logging` - Audit logging
+- `access-control` - Access control
+- `data-retention` - Data retention
 
-**Total: 140+ detection rules**
+**Total: 131 rules (125 pattern-based + 6 AI-powered)**
 
 ## Auto-Fix Mode
 

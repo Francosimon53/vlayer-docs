@@ -16,7 +16,7 @@ hipaa-compliance:
   image: node:20
   stage: test
   script:
-    - npx vlayer scan . --fail-on high
+    - npx verification-layer scan . --fail-on high
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == "main"
@@ -40,8 +40,8 @@ hipaa-compliance:
   before_script:
     - npm ci
   script:
-    - npx vlayer scan . -f json -o vlayer-results.json
-    - npx vlayer report generate vlayer-results.json -f html -o hipaa-report.html
+    - npx verification-layer scan . -f json -o vlayer-results.json
+    - npx verification-layer report generate vlayer-results.json -f html -o hipaa-report.html
   artifacts:
     when: always
     paths:
@@ -65,7 +65,7 @@ hipaa-compliance:
   image: node:20
   stage: test
   script:
-    - npx vlayer scan . -f gitlab -o gl-code-quality-report.json
+    - npx verification-layer scan . -f gitlab -o gl-code-quality-report.json
   artifacts:
     reports:
       codequality: gl-code-quality-report.json
@@ -82,7 +82,7 @@ hipaa-compliance:
   image: node:20
   stage: test
   script:
-    - npx vlayer scan . -f json -o results.json
+    - npx verification-layer scan . -f json -o results.json
     - |
       if [ -f results.json ]; then
         FINDINGS=$(jq '.findings | length' results.json)
@@ -116,7 +116,7 @@ compliance:scan:
   image: node:20
   stage: compliance
   script:
-    - npx vlayer scan . -f json -o results.json --fail-on critical
+    - npx verification-layer scan . -f json -o results.json --fail-on critical
   artifacts:
     paths:
       - results.json
@@ -130,7 +130,7 @@ compliance:report:
   needs:
     - compliance:scan
   script:
-    - npx vlayer report generate results.json -f html -o report.html
+    - npx verification-layer report generate results.json -f html -o report.html
   artifacts:
     paths:
       - report.html
@@ -157,7 +157,7 @@ scheduled-audit:
   image: node:20
   stage: compliance
   script:
-    - npx vlayer scan . -f html -o weekly-audit.html --include-passing
+    - npx verification-layer scan . -f html -o weekly-audit.html --include-passing
   artifacts:
     paths:
       - weekly-audit.html
@@ -180,7 +180,7 @@ variables:
 
 hipaa-compliance:
   script:
-    - npx vlayer scan .
+    - npx verification-layer scan .
 ```
 
 ## Caching
@@ -198,7 +198,7 @@ hipaa-compliance:
   before_script:
     - npm ci --cache .npm --prefer-offline
   script:
-    - npx vlayer scan .
+    - npx verification-layer scan .
 ```
 
 ## Protected Branches
@@ -226,8 +226,8 @@ pages:
   image: node:20
   stage: deploy
   script:
-    - npx vlayer scan . -f html -o public/index.html
-    - npx vlayer scan . -f json -o public/results.json
+    - npx verification-layer scan . -f html -o public/index.html
+    - npx verification-layer scan . -f json -o public/results.json
   artifacts:
     paths:
       - public
@@ -245,7 +245,7 @@ Add verbose output:
 
 ```yaml
 script:
-  - npx vlayer scan . --verbose
+  - npx verification-layer scan . --verbose
 ```
 
 ### Exit Code Issues
@@ -254,7 +254,7 @@ Check exit codes:
 
 ```yaml
 script:
-  - npx vlayer scan . || echo "Exit code: $?"
+  - npx verification-layer scan . || echo "Exit code: $?"
 ```
 
 ### Permissions Issues

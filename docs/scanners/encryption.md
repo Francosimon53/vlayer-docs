@@ -197,7 +197,7 @@ The `--fix` flag can automatically fix:
 - ❌ Algorithm upgrades (manual review required)
 
 ```bash
-vlayer scan . --fix --category encryption
+vlayer scan . --fix --categories encryption
 ```
 
 ## See Also

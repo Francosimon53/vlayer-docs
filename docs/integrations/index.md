@@ -35,14 +35,14 @@ Add vlayer to your Git hooks:
 
 ```bash
 # Using husky
-npx husky add .husky/pre-commit "npx vlayer scan . --fail-on high"
+npx husky add .husky/pre-commit "npx verification-layer scan . --fail-on high"
 ```
 
 Or manually in `.git/hooks/pre-commit`:
 
 ```bash
 #!/bin/sh
-npx vlayer scan . --fail-on high
+npx verification-layer scan . --fail-on high
 if [ $? -ne 0 ]; then
   echo "HIPAA compliance check failed. Fix issues before committing."
   exit 1
