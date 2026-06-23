@@ -53,10 +53,10 @@ Run only certain scanners:
 
 ```bash
 # Single scanner
-vlayer scan . --category phi
+vlayer scan . --categories phi-exposure
 
-# Multiple scanners
-vlayer scan . --category phi,encryption,audit
+# Multiple scanners (space-separated)
+vlayer scan . --categories phi-exposure encryption audit-logging
 ```
 
 ## File Types Scanned

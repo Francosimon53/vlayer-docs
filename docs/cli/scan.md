@@ -25,7 +25,7 @@ vlayer scan <path> [options]
 |--------|-------|-------------|
 | `--format <type>` | `-f` | Output format: `text`, `json`, `html`, `markdown` |
 | `--output <file>` | `-o` | Write report to file |
-| `--category <cats>` | `-c` | Comma-separated categories to scan |
+| `--categories <cats...>` | `-c` | Space-separated categories to scan |
 | `--severity <level>` | `-s` | Minimum severity: `low`, `medium`, `high`, `critical` |
 | `--exclude <patterns>` | `-e` | Glob patterns to exclude |
 | `--config <file>` | | Path to config file |
@@ -35,11 +35,11 @@ vlayer scan <path> [options]
 ## Categories
 
 Available categories:
-- `phi` - Protected Health Information detection
+- `phi-exposure` - Protected Health Information detection
 - `encryption` - Encryption and cryptography
-- `audit` - Audit logging
-- `access` - Access control
-- `retention` - Data retention
+- `audit-logging` - Audit logging
+- `access-control` - Access control
+- `data-retention` - Data retention
 
 ## Examples
 
@@ -69,8 +69,8 @@ vlayer scan . -f markdown -o FINDINGS.md
 ### Filtering
 
 ```bash
-# Only PHI and encryption
-vlayer scan . -c phi,encryption
+# Only PHI and encryption (space-separated)
+vlayer scan . -c phi-exposure encryption
 
 # High and critical only
 vlayer scan . -s high

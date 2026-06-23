@@ -35,7 +35,7 @@ rules:
   - id: custom-phi-pattern
     name: Custom PHI Pattern
     description: Detects our internal patient ID format
-    category: phi
+    category: phi-exposure
     severity: HIGH
     pattern: "PAT-\\d{8}"
     message: "Internal patient ID detected"
@@ -45,7 +45,7 @@ rules:
   - id: internal-api-key
     name: Internal API Key
     description: Detects hardcoded internal API keys
-    category: access
+    category: access-control
     severity: CRITICAL
     pattern: "INTERNAL_KEY_[A-Z0-9]{32}"
     message: "Hardcoded internal API key"
@@ -59,7 +59,7 @@ rules:
 | `id` | Yes | Unique identifier |
 | `name` | Yes | Human-readable name |
 | `description` | No | Detailed description |
-| `category` | Yes | `phi`, `encryption`, `audit`, `access`, `retention` |
+| `category` | Yes | `phi-exposure`, `encryption`, `audit-logging`, `access-control`, `data-retention` |
 | `severity` | Yes | `LOW`, `MEDIUM`, `HIGH`, `CRITICAL` |
 | `pattern` | Yes | Regex pattern to match |
 | `message` | Yes | Message shown when detected |
@@ -117,7 +117,7 @@ Apply rules based on context:
 rules:
   - id: production-debug
     name: Debug in Production
-    category: access
+    category: access-control
     severity: HIGH
     pattern: "DEBUG\\s*=\\s*true"
     message: "Debug mode enabled"
@@ -135,7 +135,7 @@ rules:
   - id: icd-10-code
     name: ICD-10 Code Hardcoded
     description: ICD-10 diagnosis codes should not be hardcoded
-    category: phi
+    category: phi-exposure
     severity: MEDIUM
     pattern: "[A-Z]\\d{2}(\\.\\d{1,4})?"
     message: "Potential ICD-10 code hardcoded"
@@ -147,7 +147,7 @@ rules:
   - id: ndc-code
     name: NDC Drug Code
     description: National Drug Code pattern
-    category: phi
+    category: phi-exposure
     severity: MEDIUM
     pattern: "\\d{5}-\\d{4}-\\d{2}"
     message: "NDC drug code detected"
@@ -155,7 +155,7 @@ rules:
   - id: hl7-message
     name: HL7 Message
     description: Raw HL7 message in code
-    category: phi
+    category: phi-exposure
     severity: HIGH
     pattern: "MSH\\|\\^~\\\\&\\|"
     message: "Raw HL7 message detected - may contain PHI"
@@ -169,7 +169,7 @@ rules:
   - id: console-log
     name: Console Log Statement
     description: Console logs may leak PHI
-    category: audit
+    category: audit-logging
     severity: LOW
     pattern: "console\\.(log|info|warn|error)"
     message: "Console log detected - ensure no PHI is logged"
@@ -179,7 +179,7 @@ rules:
   - id: any-type
     name: TypeScript Any Type
     description: Using 'any' type can hide PHI handling issues
-    category: access
+    category: access-control
     severity: LOW
     pattern: ":\\s*any\\b"
     message: "TypeScript 'any' type used"
