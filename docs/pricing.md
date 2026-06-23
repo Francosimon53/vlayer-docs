@@ -14,8 +14,8 @@ vlayer offers three tiers to fit your team's needs, from individual developers t
 Perfect for individual developers and open source projects.
 
 **What's included:**
-- ✅ Full CLI scanner with 140+ detection rules
-- ✅ All 12 compliance categories
+- ✅ Full CLI scanner with 131 rules (125 pattern-based + 6 AI-powered)
+- ✅ All 5 HIPAA compliance categories
 - ✅ Compliance scoring (0-100)
 - ✅ HTML, JSON, and Markdown reports
 - ✅ Training module (10 modules, 45+ questions)
@@ -26,7 +26,7 @@ Perfect for individual developers and open source projects.
 **Get Started:**
 ```bash
 npm install -g verification-layer
-npx vlayer scan ./src
+vlayer scan ./src
 ```
 
 [GitHub Repository](https://github.com/Francosimon53/verification-layer) • [npm Package](https://www.npmjs.com/package/verification-layer)
@@ -80,8 +80,8 @@ For large healthcare organizations with advanced compliance needs.
 
 | Feature | Open Source | Pro | Enterprise |
 |---------|------------|-----|------------|
-| **Detection Rules** | 140+ | 140+ | 140+ (+ Custom) |
-| **Compliance Categories** | 12 | 12 | 12 (+ Custom) |
+| **Detection Rules** | 131 | 131 | 131 (+ Custom) |
+| **Compliance Categories** | 5 | 5 | 5 (+ Custom) |
 | **CLI Scanner** | ✅ | ✅ | ✅ |
 | **Compliance Score (0-100)** | ✅ | ✅ | ✅ |
 | **Training Module** | ✅ | ✅ | ✅ (+ Custom) |

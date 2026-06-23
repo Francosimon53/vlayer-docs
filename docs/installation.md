@@ -31,7 +31,7 @@ vlayer --version
 Run vlayer directly without installing:
 
 ```bash
-npx vlayer scan ./your-project
+npx verification-layer scan ./your-project
 ```
 
 This is useful for one-off scans or CI/CD pipelines where you don't want to manage global packages.

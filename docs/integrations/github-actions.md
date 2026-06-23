@@ -33,7 +33,7 @@ jobs:
           node-version: '20'
 
       - name: Run vlayer scan
-        run: npx vlayer scan . --fail-on high
+        run: npx verification-layer scan . --fail-on high
 ```
 
 ## Full Configuration
@@ -68,12 +68,12 @@ jobs:
       - name: Run HIPAA compliance scan
         id: vlayer
         run: |
-          npx vlayer scan . -f json -o vlayer-results.json --fail-on critical
+          npx verification-layer scan . -f json -o vlayer-results.json --fail-on critical
         continue-on-error: true
 
       - name: Generate HTML report
         if: always()
-        run: npx vlayer report generate vlayer-results.json -f html -o hipaa-report.html
+        run: npx verification-layer report generate vlayer-results.json -f html -o hipaa-report.html
 
       - name: Upload compliance report
         if: always()
@@ -118,7 +118,7 @@ jobs:
       - name: Run vlayer scan
         id: scan
         run: |
-          npx vlayer scan . -f json -o results.json
+          npx verification-layer scan . -f json -o results.json
           echo "findings=$(cat results.json | jq '.findings | length')" >> $GITHUB_OUTPUT
         continue-on-error: true
 
@@ -197,7 +197,7 @@ jobs:
 
       - name: Run comprehensive scan
         run: |
-          npx vlayer scan . -f html -o weekly-audit.html --include-passing
+          npx verification-layer scan . -f html -o weekly-audit.html --include-passing
 
       - name: Upload report
         uses: actions/upload-artifact@v4
@@ -232,9 +232,9 @@ jobs:
       - name: Run vlayer scan
         run: |
           if [ "${{ matrix.environment }}" == "production" ]; then
-            npx vlayer scan . --fail-on medium --config .vlayerrc.prod.json
+            npx verification-layer scan . --fail-on medium --config .vlayerrc.prod.json
           else
-            npx vlayer scan . --fail-on high
+            npx verification-layer scan . --fail-on high
           fi
 ```
 
@@ -260,7 +260,7 @@ If using vlayer Pro features:
 - name: Run vlayer scan
   env:
     VLAYER_API_KEY: ${{ secrets.VLAYER_API_KEY }}
-  run: npx vlayer scan . --upload-results
+  run: npx verification-layer scan . --upload-results
 ```
 
 ## See Also
