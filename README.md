@@ -1,6 +1,8 @@
-# Website
+# docs.vlayer.app
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+This site is closed. It taught about thirty commands with options that the scanner never had, and sold plans that no longer exist. Every address leads to the [README of verification-layer](https://github.com/Francosimon53/verification-layer#readme), which is kept true to the command. The redirect is in `vercel.json`: remove it to open the site again.
+
+It is built with [Docusaurus](https://docusaurus.io/).
 
 ## Installation
 
